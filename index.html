@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+  <title>Zain Home · Luxury Furniture Dubai</title>
+
+  <!-- Google Fonts + Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    /* ----- RESET & VARIABLES ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #0d0d0d;
+      --secondary: #161616;
+      --gold: #C5A059;
+      --gold-light: #dbb97a;
+      --text-light: #f2f0ed;
+      --text-muted: #b0aea9;
+      --font-heading: 'Playfair Display', serif;
+      --font-body: 'Poppins', sans-serif;
+      --shadow-gold: 0 8px 30px rgba(197, 160, 89, 0.2);
+      --radius-card: 16px;
+    }
+
+    body {
+      background: var(--primary);
+      color: var(--text-light);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    /* ----- GLASS NAVIGATION (mobile-first) ----- */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 16px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 999;
+      background: rgba(13, 13, 13, 0.75);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border-bottom: 1px solid rgba(197, 160, 89, 0.12);
+      transition: 0.25s ease;
+    }
+
+    .logo {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo i { font-size: 1.2rem; color: var(--gold-light); }
+
+    /* mobile hamburger + nav */
+    .nav-toggle {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px 4px;
+      z-index: 1000;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: var(--text-light);
+      border-radius: 4px;
+      transition: 0.3s ease;
+      transform-origin: center;
+    }
+    .nav-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(4px, 4px); }
+    .nav-toggle.active span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .nav-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    .nav-links {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 75%;
+      max-width: 320px;
+      height: 100vh;
+      background: rgba(13, 13, 13, 0.96);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 80px 30px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      transition: right 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+      border-left: 1px solid rgba(197, 160, 89, 0.15);
+      box-shadow: -20px 0 40px rgba(0,0,0,0.6);
+    }
+    .nav-links.open { right: 0; }
+    .nav-links a {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 400;
+      color: var(--text-muted);
+      transition: 0.3s;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav-cta {
+      background: var(--gold);
+      color: #0d0d0d;
+      padding: 12px 20px;
+      border-radius: 40px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      font-size: 0.8rem;
+      text-align: center;
+      margin-top: 12px;
+      border: none;
+      transition: 0.3s;
+    }
+    .nav-cta:hover { background: var(--gold-light); }
+
+    /* ----- HERO (cinematic, mobile optimised) ----- */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 100px 6% 60px;
+      background: linear-gradient(145deg, rgba(13,13,13,0.5) 0%, rgba(13,13,13,0.85) 100%),
+                  url('https://images.unsplash.com/photo-1618220179428-22790b461013?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+      position: relative;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 35%;
+      background: linear-gradient(to top, #0d0d0d 5%, transparent);
+    }
+    .hero-content {
+      max-width: 760px;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-sub {
+      font-size: 0.7rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+      font-weight: 300;
+    }
+    .hero h1 {
+      font-family: var(--font-heading);
+      font-size: 2.8rem;
+      font-weight: 400;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .hero h1 span { color: var(--gold); font-style: italic; }
+    .hero p {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin: 0 auto 32px;
+      font-weight: 300;
+    }
+    .btn-group {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 13px 30px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      transition: 0.3s ease;
+      background: transparent;
+      cursor: pointer;
+      border-radius: 40px;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: #0d0d0d;
+      border: 1px solid var(--gold);
+    }
+    .btn-primary:hover { background: var(--gold-light); border-color: var(--gold-light); color: #000; }
+    .btn-outline:hover { background: var(--gold); color: #0d0d0d; }
+
+    /* ----- SECTION SHARED (spacing) ----- */
+    section { padding: 70px 6%; }
+    .section-tag {
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+      font-weight: 300;
+    }
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: 2.2rem;
+      font-weight: 400;
+      margin-bottom: 14px;
+    }
+    .section-title i { color: var(--gold); margin-right: 8px; }
+    .section-desc {
+      color: var(--text-muted);
+      max-width: 560px;
+      font-weight: 300;
+      font-size: 0.95rem;
+    }
+
+    /* ----- COLLECTIONS (cards) ----- */
+    .collections { background: var(--secondary); }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      margin-top: 36px;
+    }
+    .card {
+      background: var(--primary);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      transition: 0.3s ease;
+      box-shadow: 0 10px 25px -8px rgba(0,0,0,0.7);
+    }
+    .card:hover { 
+      border-color: var(--gold);
+      box-shadow: var(--shadow-gold);
+    }
+    .card-img {
+      height: 240px;
+      width: 100%;
+      object-fit: cover;
+      transition: 0.5s ease;
+    }
+    .card:hover .card-img { transform: scale(1.02); }
+    .card-body {
+      padding: 22px 20px 26px;
+      text-align: center;
+    }
+    .card-body h3 {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .card-body .price {
+      color: var(--gold);
+      font-size: 1rem;
+      letter-spacing: 1px;
+      margin: 8px 0 4px;
+      font-weight: 500;
+    }
+    .card-body .desc {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 300;
+    }
+    .card-body .card-tag {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 0.6rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 3px;
+    }
+
+    /* ----- STORY (mobile flex) ----- */
+    .story {
+      background: var(--primary);
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      padding: 60px 6%;
+    }
+    .story-image {
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      box-shadow: 0 16px 30px rgba(0,0,0,0.6);
+    }
+    .story-image img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      transition: 0.5s;
+    }
+    .story-image:hover img { transform: scale(1.02); }
+    .story-text .section-title { font-size: 2rem; }
+    .story-text p {
+      color: var(--text-muted);
+      margin: 14px 0 22px;
+      font-weight: 300;
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+    .story-features {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .story-features div { display: flex; align-items: center; gap: 10px; }
+    .story-features i { color: var(--gold); font-size: 1.2rem; }
+    .story-features span { font-size: 0.85rem; letter-spacing: 0.3px; }
+
+    /* ----- TESTIMONIALS (mobile) ----- */
+    .testimonials { background: var(--secondary); text-align: center; }
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      margin-top: 36px;
+    }
+    .testi-card {
+      background: var(--primary);
+      padding: 30px 22px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.03);
+      transition: 0.3s;
+    }
+    .testi-card:hover { border-color: var(--gold); }
+    .testi-card i { color: var(--gold); font-size: 1.6rem; margin-bottom: 12px; }
+    .testi-card p { color: var(--text-muted); font-style: italic; font-weight: 300; font-size: 0.95rem; }
+    .testi-card h4 { margin-top: 14px; font-weight: 400; color: #fff; letter-spacing: 0.5px; font-size: 0.9rem; }
+
+    /* ----- FOOTER (mobile stack) ----- */
+    footer {
+      background: #0a0a0a;
+      padding: 50px 6% 24px;
+      border-top: 1px solid rgba(197, 160, 89, 0.1);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px 20px;
+      margin-bottom: 30px;
+    }
+    .footer-grid h4 { color: #fff; font-weight: 400; letter-spacing: 1.5px; margin-bottom: 14px; font-size: 0.9rem; }
+    .footer-grid p, .footer-grid a { color: var(--text-muted); font-size: 0.8rem; font-weight: 300; line-height: 2; }
+    .footer-grid a:hover { color: var(--gold); }
+    .footer-social i { font-size: 1.4rem; margin-right: 14px; color: var(--text-muted); transition: 0.3s; }
+    .footer-social i:hover { color: var(--gold); transform: translateY(-2px); }
+    .footer-bottom {
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.04);
+      padding-top: 22px;
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      letter-spacing: 1px;
+    }
+
+    /* ----- WHATSAPP FLOATING (mobile friendly) ----- */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #25D366;
+      color: #fff;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      box-shadow: 0 8px 28px rgba(37, 211, 102, 0.35);
+      z-index: 999;
+      transition: 0.25s ease;
+      border: 2px solid rgba(255,255,255,0.08);
+    }
+    .whatsapp-float:hover { transform: scale(1.08); background: #20b85f; }
+
+    /* ----- RESPONSIVE (tablet & up) ----- */
+    @media (min-width: 640px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .testimonial-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero h1 { font-size: 3.6rem; }
+      .story { flex-direction: row; align-items: center; gap: 40px; }
+      .story-image { flex: 1; }
+      .story-image img { height: 340px; }
+      .story-text { flex: 1; }
+    }
+
+    @media (min-width: 1024px) {
+      .grid { grid-template-columns: repeat(3, 1fr); }
+      .testimonial-grid { grid-template-columns: repeat(3, 1fr); }
+      .hero h1 { font-size: 4.8rem; }
+      .nav-toggle { display: none; }
+      .nav-links {
+        position: static;
+        width: auto;
+        height: auto;
+        background: transparent;
+        backdrop-filter: none;
+        padding: 0;
+        flex-direction: row;
+        gap: 32px;
+        border-left: none;
+        box-shadow: none;
+        transition: none;
+      }
+      .nav-links a { border-bottom: none; padding: 0; font-size: 0.75rem; }
+      .nav-cta { margin-top: 0; padding: 8px 24px; }
+      .footer-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    /* small phone adjustments */
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 2.2rem; }
+      .btn { padding: 11px 22px; font-size: 0.6rem; }
+      .section-title { font-size: 1.8rem; }
+      .card-body h3 { font-size: 1.2rem; }
+      .story-image img { height: 200px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVIGATION (mobile hamburger) -->
+<header class="navbar">
+  <div class="logo"><i class="fas fa-crown"></i> Zain Home</div>
+  <div class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+    <span></span><span></span><span></span>
+  </div>
+  <nav class="nav-links" id="navLinks">
+    <a href="#collections">Collections</a>
+    <a href="#story">Story</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#contact" class="nav-cta">Inquire</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-sub gsap-hero">Dubai · Since 2006</div>
+    <h1 class="gsap-hero">Where <span>Art</span> Meets<br />Everyday <span>Luxury</span></h1>
+    <p class="gsap-hero">Bespoke furniture sculpted for the discerning — Italian marble, hand-finished woods, and the soul of the Emirates.</p>
+    <div class="btn-group gsap-hero">
+      <a href="#collections" class="btn btn-primary">Explore</a>
+      <a href="#story" class="btn btn-outline">Our Legacy</a>
+    </div>
+  </div>
+</section>
+
+<!-- COLLECTIONS -->
+<section class="collections" id="collections">
+  <div class="section-tag gsap-fade">Signature</div>
+  <h2 class="section-title gsap-fade"><i class="fas fa-asterisk"></i> Curated Collections</h2>
+  <p class="section-desc gsap-fade">Each piece tells a story of craftsmanship — from Milan to the Arabian Gulf.</p>
+  <div class="grid">
+    <div class="card gsap-card">
+      <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Milano Sofa" class="card-img" />
+      <div class="card-body">
+        <h3>Milano Grand Sofa</h3>
+        <div class="price">AED 12,500</div>
+        <p class="desc">Hand-tufted Italian leather · brushed gold base</p>
+        <span class="card-tag">Bespoke</span>
+      </div>
+    </div>
+    <div class="card gsap-card">
+      <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Emirates Dining" class="card-img" />
+      <div class="card-body">
+        <h3>Emirates Dining Table</h3>
+        <div class="price">AED 18,200</div>
+        <p class="desc">Calacatta marble · walnut base · seats 10</p>
+        <span class="card-tag">Limited</span>
+      </div>
+    </div>
+    <div class="card gsap-card">
+      <img src="https://images.unsplash.com/photo-1505693314120-0d443867891c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Oasis Bedroom" class="card-img" />
+      <div class="card-body">
+        <h3>Oasis Bedroom Suite</h3>
+        <div class="price">AED 22,800</div>
+        <p class="desc">Velvet upholstery · integrated LED · hand-carved</p>
+        <span class="card-tag">Exclusive</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story" id="story">
+  <div class="story-image gsap-story">
+    <img src="https://images.unsplash.com/photo-1618220179428-22790b461013?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Zain Home atelier" />
+  </div>
+  <div class="story-text gsap-story">
+    <div class="section-tag">Since 2006</div>
+    <h2 class="section-title">The Art of <i>Living</i></h2>
+    <p>Zain Home was born from a passion for timeless design and uncompromising quality. Every piece is conceived in Dubai, realized by master artisans, and finished with an obsession for detail. We believe furniture is not just functional — it is an expression of identity.</p>
+    <div class="story-features">
+      <div><i class="fas fa-gem"></i> <span>Premium materials</span></div>
+      <div><i class="fas fa-feather-alt"></i> <span>Hand-finished</span></div>
+      <div><i class="fas fa-globe-asia"></i> <span>Global inspirations</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="section-tag gsap-fade">Voice of Dubai</div>
+  <h2 class="section-title gsap-fade"><i class="fas fa-quote-left"></i> What Our Clients Say</h2>
+  <div class="testimonial-grid">
+    <div class="testi-card gsap-testi">
+      <i class="fas fa-star"></i>
+      <p>"The Milano sofa is the centerpiece of our villa. Impeccable quality."</p>
+      <h4>— Al Maktoum Family</h4>
+    </div>
+    <div class="testi-card gsap-testi">
+      <i class="fas fa-star"></i>
+      <p>"Zain Home redefined our penthouse. Every guest compliments the dining set."</p>
+      <h4>— S. Al Ghurair</h4>
+    </div>
+    <div class="testi-card gsap-testi">
+      <i class="fas fa-star"></i>
+      <p>"The Oasis bedroom is pure serenity. A masterpiece of design."</p>
+      <h4>— L. Al Habtoor</h4>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-grid">
+    <div>
+      <h4><i class="fas fa-crown" style="color: var(--gold);"></i> Zain Home</h4>
+      <p>Dubai Design District<br />United Arab Emirates</p>
+      <p style="margin-top: 8px;">info@zainhome.ae<br />+971 50 440 7274</p>
+    </div>
+    <div>
+      <h4>Collections</h4>
+      <a href="#">Living Room</a><br /><a href="#">Dining</a><br /><a href="#">Bedroom</a><br /><a href="#">Accessories</a>
+    </div>
+    <div>
+      <h4>Concierge</h4>
+      <a href="#">Bespoke Orders</a><br /><a href="#">Trade Program</a><br /><a href="#">Design Consultation</a><br /><a href="#">Care</a>
+    </div>
+    <div>
+      <h4>Connect</h4>
+      <div class="footer-social">
+        <i class="fab fa-instagram"></i>
+        <i class="fab fa-pinterest-p"></i>
+        <i class="fab fa-youtube"></i>
+      </div>
+      <p style="margin-top: 12px;">Visit our Dubai showroom</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 Zain Home Furniture. Crafted with <i class="fas fa-heart" style="color: var(--gold);"></i> in Dubai.
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOATING -->
+<a href="https://wa.me/971504407274" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- GSAP + SCROLLTRIGGER -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<script>
+  // ---- GSAP + SCROLLTRIGGER ----
+  gsap.registerPlugin(ScrollTrigger);
+
+  // 1. HERO entrance (stagger)
+  const heroEls = ['.hero-sub', '.hero h1', '.hero p', '.btn-group'];
+  gsap.fromTo(heroEls, 
+    { opacity: 0, y: 30 },
+    { opacity: 1, y: 0, duration: 1, stagger: 0.12, ease: 'power3.out', delay: 0.2 }
+  );
+
+  // 2. COLLECTION cards (scroll)
+  gsap.fromTo('.gsap-card', 
+    { opacity: 0, y: 40 },
+    { 
+      opacity: 1, y: 0, duration: 0.8, stagger: 0.15, ease: 'power2.out',
+      scrollTrigger: { trigger: '.grid', start: 'top 88%' }
+    }
+  );
+
+  // 3. TESTIMONIALS (fade + scale)
+  gsap.fromTo('.gsap-testi', 
+    { opacity: 0, scale: 0.92 },
+    { 
+      opacity: 1, scale: 1, duration: 0.7, stagger: 0.12, ease: 'back.out(1.1)',
+      scrollTrigger: { trigger: '.testimonial-grid', start: 'top 88%' }
+    }
+  );
+
+  // 4. STORY (slide from sides)
+  gsap.fromTo('.gsap-story', 
+    { opacity: 0, x: -30 },
+    { opacity: 1, x: 0, duration: 0.9, stagger: 0.15, scrollTrigger: { trigger: '.story', start: 'top 80%' } }
+  );
+
+  // 5. Section headers (fade up)
+  gsap.utils.toArray('.gsap-fade').forEach(el => {
+    gsap.fromTo(el, 
+      { opacity: 0, y: 18 },
+      { opacity: 1, y: 0, duration: 0.7, scrollTrigger: { trigger: el, start: 'top 90%' } }
+    );
+  });
+
+  // ---- MOBILE NAV TOGGLE ----
+  const toggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+
+  toggle.addEventListener('click', () => {
+    toggle.classList.toggle('active');
+    navLinks.classList.toggle('open');
+  });
+
+  // Close nav on link click (mobile)
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      toggle.classList.remove('active');
+      navLinks.classList.remove('open');
+    });
+  });
+
+  // Close nav on outside click (optional)
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.navbar') && navLinks.classList.contains('open')) {
+      toggle.classList.remove('active');
+      navLinks.classList.remove('open');
+    }
+  });
+</script>
+
+</body>
+</html>
